@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+<h2 style="color:#d4af37; text-align:center; margin-bottom:30px;">Dashboard</h2>
+
+<!-- Stats Row -->
+<div style="display:flex; flex-wrap:wrap; gap:20px; justify-content:center; margin-bottom:30px;">
+    <div style="background:#101010; padding:15px 20px; border-radius:10px; min-width:180px; text-align:center;">
+        <div style="font-size:0.8rem; color:#888;">Total Photos</div>
+        <div style="font-size:1.4rem; color:#d4af37;">{{ photos|length }}</div>
+    </div>
+    <div style="background:#101010; padding:15px 20px; border-radius:10px; min-width:180px; text-align:center;">
+        <div style="font-size:0.8rem; color:#888;">Total Messages</div>
+        <div style="font-size:1.4rem; color:#d4af37;">{{ messages|length }}</div>
+    </div>
+    <div style="background:#101010; padding:15px 20px; border-radius:10px; min-width:180px; text-align:center;">
+        <div style="font-size:0.8rem; color:#888;">Biography Entries</div>
+        <div style="font-size:1.4rem; color:#d4af37;">{{ bios|length }}</div>
+    </div>
+</div>
+
+<!-- Quick Actions -->
+<div style="display:flex; flex-wrap:wrap; gap:15px; justify-content:center; margin-bottom:40px;">
+    <a href="{% url 'add_photo' %}"
+       style="padding:10px 20px; border:2px solid #d4af37; color:#d4af37; text-decoration:none; border-radius:8px;"
+       onmouseover="this.style.background='#d4af37'; this.style.color='#000';"
+       onmouseout="this.style.background='transparent'; this.style.color='#d4af37';">
+       Add Photo
+    </a>
+    <a href="{% url 'gallery' %}"
+       style="padding:10px 20px; border:2px solid #d4af37; color:#d4af37; text-decoration:none; border-radius:8px;"
+       onmouseover="this.style.background='#d4af37'; this.style.color='#000';"
+       onmouseout="this.style.background='transparent'; this.style.color='#d4af37';">
+       View Gallery
+    </a>
+    <a href="{% url 'messages' %}"
+       style="padding:10px 20px; border:2px solid #d4af37; color:#d4af37; text-decoration:none; border-radius:8px;"
+       onmouseover="this.style.background='#d4af37'; this.style.color='#000';"
+       onmouseout="this.style.background='transparent'; this.style.color='#d4af37';">
+       View Messages
+    </a>
+    <a href="{% url 'edit_bio' %}"
+       style="padding:10px 20px; border:2px solid #d4af37; color:#d4af37; text-decoration:none; border-radius:8px;"
+       onmouseover="this.style.background='#d4af37'; this.style.color='#000';"
+       onmouseout="this.style.background='transparent'; this.style.color='#d4af37';">
+       Edit Biography
+    </a>
+</div>
+
+<!-- Biography -->
+<h3 style="color:#d4af37; margin-bottom:10px;">Biography</h3>
+{% for bio in bios %}
+<p style="background:#101010; padding:15px; border-radius:8px;">{{ bio.text }}</p>
+{% empty %}
+<p style="color:#888;">No biography added yet.</p>
+{% endfor %}
+
+<!-- Photos -->
+<h3 style="color:#d4af37; margin-top:30px; margin-bottom:10px;">Recent Photos</h3>
+<div style="display:flex; flex-wrap:wrap; gap:15px;">
+    {% for photo in photos|slice:":6" %}
+    <img src="{{ photo.image.url }}" style="width:120px; height:120px; object-fit:cover; border-radius:8px;">
+    {% empty %}
+    <p style="color:#888;">No photos uploaded yet.</p>
+    {% endfor %}
+</div>
+
+<!-- Messages -->
+<h3 style="color:#d4af37; margin-top:30px; margin-bottom:10px;">Recent Messages</h3>
+{% for msg in messages|slice:":5" %}
+<div style="background:#101010; padding:12px; border-radius:8px; margin-bottom:10px;">
+    <strong>{{ msg.name }}</strong> ({{ msg.email }})<br>
+    <span style="font-size:0.9rem; color:#ccc;">{{ msg.message }}</span>
+</div>
+{% empty %}
+<p style="color:#888;">No messages yet.</p>
+{% endfor %}
+
+{% endblock %}

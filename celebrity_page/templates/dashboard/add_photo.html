@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+<h2 style="color:#d4af37; text-align:center; margin-bottom:30px;">Add New Photo</h2>
+
+<div style="max-width:500px; margin:auto; background:#111; padding:30px; border-radius:10px;
+            box-shadow:0 4px 20px rgba(212,175,55,0.2);">
+
+    <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+
+        <label style="color:#d4af37; font-size:1rem;">Photo:</label>
+        <input type="file" name="image" required
+               style="width:100%; padding:10px; margin:10px 0; border-radius:6px; border:1px solid #333; background:#0d0d0d; color:#f2f2f2;">
+
+        <label style="color:#d4af37; font-size:1rem;">Caption:</label>
+        <input type="text" name="caption" placeholder="Enter caption" required
+               style="width:100%; padding:10px; margin:10px 0; border-radius:6px; border:1px solid #333; background:#0d0d0d; color:#f2f2f2;">
+
+        <button type="submit"
+                style="width:100%; padding:12px; margin-top:15px; background:#0d0d0d; 
+                       border:2px solid #d4af37; color:#d4af37; border-radius:8px; font-size:1rem;"
+                onmouseover="this.style.background='#d4af37'; this.style.color='#000';"
+                onmouseout="this.style.background='#0d0d0d'; this.style.color='#d4af37';">
+            Upload Photo
+        </button>
+    </form>
+</div>
+{% endblock %}

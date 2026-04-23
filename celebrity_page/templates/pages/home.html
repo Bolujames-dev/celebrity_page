@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+
+<!-- Hero Section -->
+<div style="text-align:center; margin-bottom:50px;">
+    <h1 style="color:#d4af37; font-size:2.8rem; letter-spacing:2px;">Kim Reeve</h1>
+    <p style="max-width:700px; margin:auto; font-size:1.2rem; color:#ccc;">
+        Welcome to the official page of Kim Reeve.
+        a space dedicated to his work, his story, and his journey.
+        For bookings, appearances, or direct communication with his management team, head to the Contact page and reach out via<br />
+        Mail or WhatsApp.
+    </p>
+</div>
+
+<!-- Portrait -->
+<div style="max-width:450px; margin:auto;">
+    <img src="{% static 'images/reeve.png' %}" 
+         style="width:100%; border-radius:12px; box-shadow:0 4px 20px rgba(212,175,55,0.4);">
+</div>
+
+{% endblock %}

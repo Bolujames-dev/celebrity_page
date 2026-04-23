@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+<h2 style="color:#d4af37; text-align:center; margin-bottom:30px;">Statistics</h2>
+
+<div style="display:flex; flex-wrap:wrap; gap:20px; justify-content:center;">
+    <div style="background:#101010; padding:20px; border-radius:10px; min-width:200px; text-align:center;">
+        <div style="font-size:0.85rem; color:#888;">Total Photos</div>
+        <div style="font-size:1.6rem; color:#d4af37;">{{ total_photos }}</div>
+    </div>
+    <div style="background:#101010; padding:20px; border-radius:10px; min-width:200px; text-align:center;">
+        <div style="font-size:0.85rem; color:#888;">Total Messages</div>
+        <div style="font-size:1.6rem; color:#d4af37;">{{ total_messages }}</div>
+    </div>
+    <div style="background:#101010; padding:20px; border-radius:10px; min-width:200px; text-align:center;">
+        <div style="font-size:0.85rem; color:#888;">Approved Messages</div>
+        <div style="font-size:1.6rem; color:#d4af37;">{{ approved_messages }}</div>
+    </div>
+</div>
+{% endblock %}

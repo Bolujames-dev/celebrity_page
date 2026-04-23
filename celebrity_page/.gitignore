@@ -1,0 +1,21 @@
+#pthon
+__pycache__/
+*. py [cod]
+*$ py. class
+# Environment
+.env
+venv/
+env/
+.python
+lib/
+
+#Django
+local_settings.py
+db.sqlite3
+media
+*.log
+staticfiles
+#idea-specific
+.idea
+#os specific
+.os_store

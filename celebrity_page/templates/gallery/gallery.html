@@ -1,0 +1,151 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Gallery — Kim Reeve{% endblock %}
+
+{% block content %}
+
+<style>
+    /* Masonry Grid */
+    .gallery-grid {
+        column-count: 4;
+        column-gap: 20px;
+        padding: 20px 0;
+    }
+
+    @media (max-width: 900px) {
+        .gallery-grid { column-count: 2; }
+    }
+
+    @media (max-width: 600px) {
+        .gallery-grid { column-count: 1; }
+    }
+
+    /* Individual Item */
+    .gallery-item {
+        position: relative;
+        margin-bottom: 20px;
+        break-inside: avoid;
+        overflow: hidden;
+        border-radius: 10px;
+        animation: fadeIn 1.2s ease forwards;
+        opacity: 0;
+    }
+
+    @keyframes fadeIn {
+        to { opacity: 1; }
+    }
+
+    .gallery-item img {
+        width: 100%;
+        display: block;
+		max-height: 180;
+		object-fit: cover;
+        transition: transform 0.4s ease;
+        border-radius: 10px;
+    }
+
+    .gallery-item:hover img {
+        transform: scale(1.08);
+    }
+
+    /* Gold Overlay */
+    .overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(212, 175, 55, 0.15);
+        opacity: 0;
+        transition: 0.3s ease;
+        border-radius: 10px;
+    }
+
+    .gallery-item:hover .overlay {
+        opacity: 1;
+    }
+
+    /* Caption */
+    .caption {
+        position: absolute;
+        bottom: 10px;
+        left: 15px;
+        color: white;
+        font-size: 1.1rem;
+        font-weight: bold;
+        text-shadow: 0 0 10px black;
+    }
+
+    /* Staff Buttons */
+    .staff-controls {
+        position: absolute;
+        top: 10px;
+        right: 10px;
+        display: flex;
+        gap: 8px;
+    }
+
+    .staff-controls a {
+        background: rgba(0, 0, 0, 0.7);
+        padding: 6px 10px;
+        border-radius: 5px;
+        color: #d4af37;
+        text-decoration: none;
+        font-size: 0.9rem;
+        transition: 0.3s;
+    }
+
+    .staff-controls a:hover {
+        background: #d4af37;
+        color: black;
+    }
+
+    /* Add Photo Button */
+    .add-photo-btn {
+        display: inline-block;
+        padding: 12px 25px;
+        border: 2px solid #d4af37;
+        color: #d4af37;
+        text-decoration: none;
+        margin-bottom: 25px;
+        transition: 0.3s;
+        border-radius: 6px;
+    }
+
+    .add-photo-btn:hover {
+        background: #d4af37;
+        color: black;
+    }
+</style>
+
+<h1 style="color:#d4af37; margin-bottom:20px;">Gallery</h1>
+
+{% if request.user.is_staff %}
+    <a href="{% url 'add_photo' %}" class="add-photo-btn">+ Add New Photo</a>
+{% endif %}
+
+<div class="gallery-grid">
+
+    {% for photo in photos %}
+    <div class="gallery-item">
+
+        <img src="{{ photo.image.url }}" alt="Photo">
+
+        <div class="overlay"></div>
+
+        <div class="caption">{{ photo.title }}</div>
+
+        {% if request.user.is_staff %}
+        <div class="staff-controls">
+            <a href="{% url 'edit_photo' photo.id %}">Edit</a>
+            <a href="{% url 'delete_photo' photo.id %}">Delete</a>
+        </div>
+        {% endif %}
+
+    </div>
+    {% endfor %}
+
+</div>
+
+{% endblock %}
